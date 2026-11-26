@@ -1,0 +1,16 @@
+# Build outputs
+kmeans
+kmeans.exe
+*.exp
+*.lib
+*.obj
+*.o
+*.pdb
+
+# Python
+__pycache__/
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db

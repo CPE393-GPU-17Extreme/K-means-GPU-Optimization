@@ -4,8 +4,8 @@
 //
 // Run `kmeans --help` for options. Exit codes: 0 success, 1 runtime/CUDA
 // error, 2 bad arguments, 3 a GPU result failed verification.
-#include "cuda_utils.h"
-#include "kmeans.h"
+#include "../includes/cuda_utils.h"
+#include "../includes/kmeans.h"
 
 #include <algorithm>
 #include <chrono>

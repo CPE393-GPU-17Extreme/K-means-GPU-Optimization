@@ -20,6 +20,14 @@ __global__ void transpose_points(const float* points, float* points_soa, int N, 
 
 __global__ void assign_opt(const float* points_soa, const float* centroids,
                            int* labels, int N, int D, int K) {
+    extern __shared__ float shared_centroids[];
+
+    const int centroid_values = K * D;
+    for (int i = threadIdx.x; i < centroid_values; i += blockDim.x) {
+        shared_centroids[i] = centroids[i];
+    }
+    __syncthreads();
+
     const int point = blockIdx.x * blockDim.x + threadIdx.x;
     if (point >= N) return;
 
@@ -30,7 +38,7 @@ __global__ void assign_opt(const float* points_soa, const float* centroids,
         float distance = 0.0f;
         for (int dim = 0; dim < D; ++dim) {
             const float value = points_soa[static_cast<size_t>(dim) * N + point];
-            const float center = centroids[static_cast<size_t>(cluster) * D + dim];
+            const float center = shared_centroids[cluster * D + dim];
             const float diff = value - center;
             distance += diff * diff;
         }
@@ -75,6 +83,17 @@ bool kmeans_opt_supported(int K, int D, std::string* why) {
         if (why) *why = "K and D must be positive";
         return false;
     }
+
+    int device = 0;
+    CUDA_CHECK(cudaGetDevice(&device));
+    cudaDeviceProp properties{};
+    CUDA_CHECK(cudaGetDeviceProperties(&properties, device));
+    const size_t required_bytes = static_cast<size_t>(K) * D * sizeof(float);
+    if (required_bytes > properties.sharedMemPerBlock) {
+        if (why) *why = "Centroids need more shared memory than one block provides";
+        return false;
+    }
+
     if (why) why->clear();
     return true;
 }
@@ -85,6 +104,7 @@ void kmeans_gpu_opt(const float* h_points, int N, int D, int K, int iters,
     const size_t points_bytes = static_cast<size_t>(N) * D * sizeof(float);
     const size_t centroids_bytes = static_cast<size_t>(K) * D * sizeof(float);
     const size_t counts_bytes = static_cast<size_t>(K) * sizeof(int);
+    const size_t shared_centroids_bytes = centroids_bytes;
 
     float* d_points = nullptr;
     float* d_points_soa = nullptr;
@@ -115,7 +135,8 @@ void kmeans_gpu_opt(const float* h_points, int N, int D, int K, int iters,
     timer.after_prep();
 
     for (int it = 0; it < iters; ++it) {
-        assign_opt<<<grid_points, kBlock>>>(d_points_soa, d_centroids, d_labels, N, D, K);
+        assign_opt<<<grid_points, kBlock, shared_centroids_bytes>>>(
+            d_points_soa, d_centroids, d_labels, N, D, K);
         CUDA_CHECK_LAUNCH();
         timer.after_assign(it);
 

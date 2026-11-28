@@ -3,7 +3,7 @@
 // Kept deliberately simple so its correctness is easy to inspect. It follows
 // the exact algorithm described in kmeans.h; the GPU versions are checked
 // against its output.
-#include "kmeans.h"
+#include "../includes/kmeans.h"
 
 #include <algorithm>
 #include <cfloat>

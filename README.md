@@ -40,7 +40,7 @@ make ARCH=sm_75       # or target a specific architecture (T4 = sm_75, RTX 30xx 
 Windows (PowerShell, from the repository root):
 
 ```powershell
-nvcc -O3 -lineinfo -std=c++17 -arch=native -Iinclude src/main.cu src/kmeans_cpu.cpp src/kmeans_baseline.cu src/kmeans_opt.cu -o kmeans.exe
+nvcc -O3 -lineinfo -std=c++17 -arch=native -Iinclude src/main.cu src/kmeans_cpu.cpp src/verify.cpp src/kmeans_baseline.cu src/kmeans_opt.cu -o kmeans.exe
 ```
 
 ## Run
@@ -59,8 +59,10 @@ Example output (fields explained below):
 K-means: N=100000 D=16 K=16 iters=20 seed=42
 [cpu]      total   ...  ms | inertia ...
 GPU 0: <name> | CC x.y | ... SMs | ... GB | smem/block opt-in ... KB
+[baseline] step check: labels exact ..., near-tie ..., wrong 0 (worst gap ...) | centroid vs mean ... -> OK
 [baseline] total ... ms (sd ..., min ...) | loop ... ms (sd ...) | h2d ... prep ... assign ... update ... d2h ...
-[baseline] verify PASS | max centroid err ... | label mismatch ...% | inertia ...
+[baseline] full run: centroid vs mean ... | inertia diff vs CPU ... | info: centroid err vs CPU ..., label mismatch ...%
+[baseline] verify PASS | inertia ...
 [opt     ] ...
 ```
 
@@ -91,7 +93,8 @@ stopping), so they perform identical work:
 | `src/kmeans_cpu.cpp` | Trusted reference. Single-threaded, double-precision distances and sums. |
 | `src/kmeans_baseline.cu` | One thread per point. Row-major points, centroids read from global memory, one global `atomicAdd` per point per dimension. |
 | `src/kmeans_opt.cu` | Same work mapping plus three optimizations (below). |
-| `src/main.cu` | Data generation, CLI, timing statistics, verification. |
+| `src/main.cu` | Data generation, CLI, timing statistics, runs the checks. |
+| `src/verify.cpp` | Correctness checks (double precision), described below. |
 | `include/cuda_utils.h` | `CUDA_CHECK` and the CUDA-event phase timer. |
 
 ### Optimizations in `kmeans_opt.cu`
@@ -114,19 +117,32 @@ block. The program checks this and skips `opt` with a message when it does not f
 
 ## Verifying results
 
-With verification on (the default), the CPU reference runs on the same input and
-initial centroids, and every timed GPU run is compared against it:
+With verification on (the default), the CPU reference runs on the same input
+and initial centroids, and each GPU implementation must pass these checks
+(details and rationale in `include/verify.h`):
 
-- **max relative centroid error** = max over all coordinates of
-  `|gpu - ref| / max(1, |ref|)`. PASS requires `<= --tol` (default `1e-3`).
-- **label mismatch** = fraction of points whose label differs. PASS requires
-  `<= --max-mismatch` (default `1e-3`, i.e. 0.1%).
-- **inertia** (sum of squared distances to the assigned centroid) is reported for
-  comparison.
+1. **Step check**, one iteration from the shared initial centroids, all N points:
+   - Every GPU label is the nearest centroid, or a *near-tie*: the distance gap to
+     the nearest centroid, divided by the magnitude scale of the float computation
+     `S = sum_d (|x_d| + |c_d|)^2`, is at most `--tie-tol` (default `1e-5`). Float
+     rounding is about `1e-7 * S`, so any larger gap is a real error. The number of
+     wrong labels must be 0.
+   - Every GPU centroid equals the double-precision mean of the points the GPU
+     assigned to it, within relative error `--update-tol` (default `1e-4`).
+2. **Full run**, after all iterations and for every timed repeat:
+   - The GPU centroids equal the mean of the GPU's own final labels (`--update-tol`).
+   - The final inertia (sum of squared distances, the K-means objective) matches the
+     CPU reference within relative difference `--inertia-tol` (default `1e-3`).
 
-Results are not bit-identical because the GPU uses single precision and float
-atomics, which add in a nondeterministic order. The tolerance covers that
-difference. The program exits with code 3 if any run fails verification.
+The centroid error and label mismatch against the CPU run are printed for
+information but are not pass criteria. K-means is sensitive to rounding: a point
+almost equidistant from two centroids (relative gap around `1e-7`, which appears
+from about N = 70,000 with the default data) can be labelled differently in float
+and double. That one flip moves two centroids slightly, later iterations follow a
+slightly different path, and the final centroids can differ by about `1e-3`
+although both implementations are correct. The step check isolates single
+iterations, so it detects real errors without being affected by this. The program
+exits with code 3 if any check fails.
 
 ## Timing method
 
@@ -186,8 +202,8 @@ If `ncu` reports `ERR_NVGPUCTRPERM`:
 ## Repository layout
 
 ```
-include/   kmeans.h (API), cuda_utils.h (error checks, timers)
-src/       main.cu, kmeans_cpu.cpp, kmeans_baseline.cu, kmeans_opt.cu
+include/   kmeans.h (API), cuda_utils.h (error checks, timers), verify.h (checks)
+src/       main.cu, kmeans_cpu.cpp, verify.cpp, kmeans_baseline.cu, kmeans_opt.cu
 scripts/   bench.py, plot.py, profile.py
 results/   benchmark CSVs, figures, summary.md
 profiles/  Nsight Compute / Nsight Systems reports

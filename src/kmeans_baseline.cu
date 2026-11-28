@@ -9,8 +9,8 @@
 //   * The update step issues one global atomicAdd per point per dimension
 //     (N*D float atomics + N int atomics per iteration). With small K many
 //     threads hit the same few addresses, so the atomics serialize.
-#include "../includes/cuda_utils.h"
-#include "../includes/kmeans.h"
+#include "cuda_utils.h"
+#include "kmeans.h"
 
 #include <cfloat>
 

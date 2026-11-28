@@ -4,8 +4,9 @@
 //
 // Run `kmeans --help` for options. Exit codes: 0 success, 1 runtime/CUDA
 // error, 2 bad arguments, 3 a GPU result failed verification.
-#include "../includes/cuda_utils.h"
-#include "../includes/kmeans.h"
+#include "cuda_utils.h"
+#include "kmeans.h"
+#include "verify.h"
 
 #include <algorithm>
 #include <chrono>
@@ -37,8 +38,9 @@ struct Options {
     bool verify = true;
     bool csv = false;
     bool csv_header = false;
-    double tol = 1e-3;         // max relative centroid error
-    double max_mismatch = 1e-3;  // max fraction of differing labels
+    double tie_tol = 1e-5;     // near-tie tolerance for the assignment check
+    double update_tol = 1e-4;  // max relative error of centroids vs. mean of labels
+    double inertia_tol = 1e-3;  // max relative inertia difference vs. the CPU run
 };
 
 void print_usage(const char* prog) {
@@ -54,9 +56,10 @@ void print_usage(const char* prog) {
         "  --seed S           RNG seed for data and initial centroids (default 42)\n"
         "  --sigma X          std-dev of each synthetic blob (default 1.0)\n"
         "  --input FILE       load points from CSV (one point per line); overrides --n/--d\n"
-        "  --no-verify        skip the CPU reference and the correctness check\n"
-        "  --tol X            max relative centroid error for PASS (default 1e-3)\n"
-        "  --max-mismatch X   max fraction of differing labels for PASS (default 1e-3)\n"
+        "  --no-verify        skip the CPU reference and the correctness checks\n"
+        "  --tie-tol X        near-tie tolerance for the assignment check (default 1e-5)\n"
+        "  --update-tol X     max relative error, centroids vs. mean of labels (default 1e-4)\n"
+        "  --inertia-tol X    max relative inertia difference vs. CPU (default 1e-3)\n"
         "  --csv              print CSV rows on stdout, human-readable log on stderr\n"
         "  --csv-header       with --csv, print the CSV header row first\n"
         "  --help             show this message\n",
@@ -85,8 +88,9 @@ bool parse_args(int argc, char** argv, Options* o) {
         else if (arg == "--sigma") o->sigma = std::atof(next("--sigma"));
         else if (arg == "--input") o->input = next("--input");
         else if (arg == "--no-verify") o->verify = false;
-        else if (arg == "--tol") o->tol = std::atof(next("--tol"));
-        else if (arg == "--max-mismatch") o->max_mismatch = std::atof(next("--max-mismatch"));
+        else if (arg == "--tie-tol") o->tie_tol = std::atof(next("--tie-tol"));
+        else if (arg == "--update-tol") o->update_tol = std::atof(next("--update-tol"));
+        else if (arg == "--inertia-tol") o->inertia_tol = std::atof(next("--inertia-tol"));
         else if (arg == "--csv") o->csv = true;
         else if (arg == "--csv-header") o->csv_header = true;
         else {
@@ -207,48 +211,6 @@ std::vector<float> pick_initial_centroids(const std::vector<float>& pts, int N, 
     return init;
 }
 
-// ----------------------------------------------------------- verification --
-
-// Sum of squared distances from each point to its labelled centroid.
-double inertia(const std::vector<float>& pts, const std::vector<float>& cents,
-               const std::vector<int>& labels, int N, int D) {
-    double total = 0.0;
-    for (int i = 0; i < N; ++i) {
-        const float* p = pts.data() + static_cast<size_t>(i) * D;
-        const float* c = cents.data() + static_cast<size_t>(labels[i]) * D;
-        for (int d = 0; d < D; ++d) {
-            const double diff = static_cast<double>(p[d]) - c[d];
-            total += diff * diff;
-        }
-    }
-    return total;
-}
-
-struct Check {
-    double centroid_err = 0.0;  // max |gpu - ref| / max(1, |ref|)
-    double mismatch = 0.0;      // fraction of labels that differ
-    double inertia = 0.0;
-    bool pass = true;
-};
-
-Check compare(const std::vector<float>& cents, const std::vector<int>& labels,
-              const std::vector<float>& ref_cents, const std::vector<int>& ref_labels,
-              const std::vector<float>& pts, int N, int D, const Options& o) {
-    Check c;
-    for (size_t j = 0; j < cents.size(); ++j) {
-        const double ref = ref_cents[j];
-        const double err = std::fabs(static_cast<double>(cents[j]) - ref) /
-                           std::max(1.0, std::fabs(ref));
-        c.centroid_err = std::max(c.centroid_err, err);
-    }
-    long long diff = 0;
-    for (int i = 0; i < N; ++i) diff += (labels[i] != ref_labels[i]);
-    c.mismatch = static_cast<double>(diff) / N;
-    c.inertia = inertia(pts, cents, labels, N, D);
-    c.pass = c.centroid_err <= o.tol && c.mismatch <= o.max_mismatch;
-    return c;
-}
-
 // ------------------------------------------------------------- statistics --
 
 struct Stat {
@@ -271,8 +233,8 @@ Stat stats(const std::vector<double>& v) {
 
 const char* kCsvHeader =
     "impl,N,D,K,iters,repeat,h2d_ms,prep_ms,assign_ms,update_ms,d2h_ms,"
-    "loop_ms,loop_std_ms,total_ms,total_std_ms,total_min_ms,"
-    "verify,max_centroid_err,label_mismatch,inertia";
+    "loop_ms,loop_std_ms,total_ms,total_std_ms,total_min_ms,verify,"
+    "step_wrong,step_near_tie,update_err,inertia_rel_diff,max_centroid_err,label_mismatch,inertia";
 
 void print_device_info(FILE* log) {
     int dev = 0, driver = 0, runtime = 0;
@@ -322,19 +284,21 @@ int main(int argc, char** argv) {
     if (o.csv && o.csv_header) std::printf("%s\n", kCsvHeader);
 
     // CPU reference (timed once; it is too slow to repeat at large N).
-    std::vector<float> ref_cents(static_cast<size_t>(o.K) * o.D);
+    const size_t KD = static_cast<size_t>(o.K) * o.D;
+    std::vector<float> ref_cents(KD);
     std::vector<int> ref_labels(o.N);
+    double ref_inertia = 0.0;
     if (run_cpu) {
         const auto t0 = std::chrono::steady_clock::now();
         kmeans_cpu(points.data(), o.N, o.D, o.K, o.iters, init.data(), ref_cents.data(),
                    ref_labels.data());
         const auto t1 = std::chrono::steady_clock::now();
         const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
-        const double ref_inertia = inertia(points, ref_cents, ref_labels, o.N, o.D);
+        ref_inertia = inertia(points.data(), ref_cents.data(), ref_labels.data(), o.N, o.D);
         std::fprintf(log, "[cpu]      total %10.3f ms | inertia %.6e\n", ms, ref_inertia);
         if (o.csv) {
-            std::printf("cpu,%d,%d,%d,%d,1,0,0,0,0,0,%.4f,0,%.4f,0,%.4f,REF,0,0,%.8e\n", o.N, o.D,
-                        o.K, o.iters, ms, ms, ms, ref_inertia);
+            std::printf("cpu,%d,%d,%d,%d,1,0,0,0,0,0,%.4f,0,%.4f,0,%.4f,REF,0,0,0,0,0,0,%.8e\n",
+                        o.N, o.D, o.K, o.iters, ms, ms, ms, ref_inertia);
         }
     }
 
@@ -342,8 +306,14 @@ int main(int argc, char** argv) {
 
     print_device_info(log);
     if (o.verify) {
-        std::fprintf(log, "Verification: max relative centroid error <= %.1e and label "
-                          "mismatch <= %.3f%%\n", o.tol, 100.0 * o.max_mismatch);
+        std::fprintf(log,
+                     "Verification (see include/verify.h):\n"
+                     "  step check, 1 iteration from the shared initial centroids: every label is\n"
+                     "    nearest or a near-tie (scaled gap <= %.0e); centroids match the mean of\n"
+                     "    their labels (rel err <= %.0e)\n"
+                     "  full run: centroids match the mean of their labels (<= %.0e); inertia\n"
+                     "    matches the CPU reference (rel diff <= %.0e)\n",
+                     o.tie_tol, o.update_tol, o.update_tol, o.inertia_tol);
     }
 
     bool all_pass = true;
@@ -358,15 +328,35 @@ int main(int argc, char** argv) {
         }
         const GpuFn fn = is_opt ? kmeans_gpu_opt : kmeans_gpu_baseline;
 
-        std::vector<float> cents(static_cast<size_t>(o.K) * o.D);
+        std::vector<float> cents(KD);
         std::vector<int> labels(o.N);
         GpuTimes t;
+
+        // Step check: one iteration from the initial centroids, untimed.
+        AssignCheck step;
+        double step_update_err = 0.0;
+        bool step_ok = true;
+        if (o.verify) {
+            fn(points.data(), o.N, o.D, o.K, 1, init.data(), cents.data(), labels.data(), &t);
+            step = check_assignment(points.data(), init.data(), labels.data(), o.N, o.D, o.K,
+                                    o.tie_tol);
+            step_update_err = check_update(points.data(), labels.data(), cents.data(),
+                                           init.data(), o.N, o.D, o.K);
+            step_ok = step.wrong == 0 && step_update_err <= o.update_tol;
+            std::fprintf(log,
+                         "[%-8s] step check: labels exact %lld, near-tie %lld, wrong %lld "
+                         "(worst gap %.2e) | centroid vs mean %.2e -> %s\n",
+                         name, step.exact, step.near_tie, step.wrong, step.worst_gap,
+                         step_update_err, step_ok ? "OK" : "FAIL");
+        }
+
         for (int w = 0; w < o.warmup; ++w) {
             fn(points.data(), o.N, o.D, o.K, o.iters, init.data(), cents.data(), labels.data(), &t);
         }
 
         std::vector<double> h2d, prep, assign, update, d2h, loop, total;
-        Check worst;
+        double worst_update_err = 0.0, worst_inertia_diff = 0.0;
+        double worst_centroid_err = 0.0, worst_mismatch = 0.0, last_inertia = 0.0;
         for (int r = 0; r < o.repeat; ++r) {
             fn(points.data(), o.N, o.D, o.K, o.iters, init.data(), cents.data(), labels.data(), &t);
             h2d.push_back(t.h2d_ms);
@@ -376,37 +366,50 @@ int main(int argc, char** argv) {
             d2h.push_back(t.d2h_ms);
             loop.push_back(static_cast<double>(t.assign_ms) + t.update_ms);
             total.push_back(t.total_ms);
-            if (o.verify) {  // float atomics make each run slightly different: check all
-                const Check c = compare(cents, labels, ref_cents, ref_labels, points, o.N, o.D, o);
-                if (r == 0 || c.centroid_err > worst.centroid_err) worst.centroid_err = c.centroid_err;
-                if (r == 0 || c.mismatch > worst.mismatch) worst.mismatch = c.mismatch;
-                worst.inertia = c.inertia;
-                worst.pass = worst.pass && c.pass;
-            } else {
-                worst.inertia = inertia(points, cents, labels, o.N, o.D);
+
+            // Float atomics make every run slightly different, so check all of them.
+            last_inertia = inertia(points.data(), cents.data(), labels.data(), o.N, o.D);
+            if (o.verify) {
+                worst_update_err = std::max(
+                    worst_update_err, check_update(points.data(), labels.data(), cents.data(),
+                                                   nullptr, o.N, o.D, o.K));
+                worst_inertia_diff = std::max(
+                    worst_inertia_diff, std::fabs(last_inertia - ref_inertia) / ref_inertia);
+                worst_centroid_err = std::max(
+                    worst_centroid_err, max_rel_diff(cents.data(), ref_cents.data(), KD));
+                worst_mismatch = std::max(
+                    worst_mismatch, label_mismatch(labels.data(), ref_labels.data(), o.N));
             }
         }
 
-        const Stat s_loop = stats(loop), s_total = stats(total);
-        const char* verdict = !o.verify ? "SKIP" : (worst.pass ? "PASS" : "FAIL");
-        if (o.verify && !worst.pass) all_pass = false;
+        const bool pass = step_ok && worst_update_err <= o.update_tol &&
+                          worst_inertia_diff <= o.inertia_tol;
+        const char* verdict = !o.verify ? "SKIP" : (pass ? "PASS" : "FAIL");
+        if (o.verify && !pass) all_pass = false;
 
+        const Stat s_loop = stats(loop), s_total = stats(total);
         std::fprintf(log,
                      "[%-8s] total %10.3f ms (sd %.3f, min %.3f) | loop %10.3f ms (sd %.3f) | "
                      "h2d %.3f prep %.3f assign %.3f update %.3f d2h %.3f\n",
                      name, s_total.mean, s_total.stddev, s_total.min, s_loop.mean, s_loop.stddev,
                      stats(h2d).mean, stats(prep).mean, stats(assign).mean, stats(update).mean,
                      stats(d2h).mean);
-        std::fprintf(log, "[%-8s] verify %s | max centroid err %.3e | label mismatch %.4f%% | "
-                          "inertia %.6e\n",
-                     name, verdict, worst.centroid_err, 100.0 * worst.mismatch, worst.inertia);
+        if (o.verify) {
+            std::fprintf(log,
+                         "[%-8s] full run: centroid vs mean %.2e | inertia diff vs CPU %.2e | "
+                         "info: centroid err vs CPU %.2e, label mismatch %.4f%%\n",
+                         name, worst_update_err, worst_inertia_diff, worst_centroid_err,
+                         100.0 * worst_mismatch);
+        }
+        std::fprintf(log, "[%-8s] verify %s | inertia %.6e\n", name, verdict, last_inertia);
         if (o.csv) {
             std::printf("%s,%d,%d,%d,%d,%d,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,"
-                        "%s,%.4e,%.6f,%.8e\n",
+                        "%s,%lld,%lld,%.4e,%.4e,%.4e,%.6f,%.8e\n",
                         name, o.N, o.D, o.K, o.iters, o.repeat, stats(h2d).mean, stats(prep).mean,
                         stats(assign).mean, stats(update).mean, stats(d2h).mean, s_loop.mean,
                         s_loop.stddev, s_total.mean, s_total.stddev, s_total.min, verdict,
-                        worst.centroid_err, worst.mismatch, worst.inertia);
+                        step.wrong, step.near_tie, worst_update_err, worst_inertia_diff,
+                        worst_centroid_err, worst_mismatch, last_inertia);
         }
     }
     return all_pass ? 0 : 3;

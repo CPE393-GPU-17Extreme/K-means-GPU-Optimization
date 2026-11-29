@@ -1,0 +1,341 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage{cite}
+
+% Red markers for unfinished items. Remove every \todo{} before submitting.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Parallel K-Means Clustering on GPU using CUDA}
+
+\author{
+\IEEEauthorblockN{Noppanut Prasertwongsa (66070501013), Kasemsan Khamdang (66070501066),\\
+Rapeevich Musiphan (66070501081)}
+\IEEEauthorblockA{CPE 393 GPU Programming, Department of Computer Engineering\\
+King Mongkut's University of Technology Thonburi\\
+Code: \url{https://github.com/CPE393-GPU-17Extreme/K-means-GPU-Optimization}}
+}
+
+\maketitle
+
+\begin{abstract}
+K-means clustering repeats two steps: assigning every point to its nearest
+centroid and recomputing every centroid as the mean of its points. The first
+step is embarrassingly parallel, while the second is a reduction in which many
+points write to the same few centroids. We implement Lloyd's K-means in CUDA,
+starting from a direct port with one thread per point and global atomic
+updates, and apply three optimizations: a dimension-major (SoA) data layout
+for coalesced loads, centroids cached in shared memory, and per-block
+privatized accumulation in shared memory before a small number of global
+atomics. Every GPU result is checked against a double-precision CPU reference
+with a verification scheme that tolerates rounding-induced divergence while
+still detecting real errors. On an NVIDIA GeForce RTX~3080 with
+$4\times10^6$ points, $D=16$ and $K=16$, the optimized version runs the
+iteration kernels $19.6\times$ faster than the baseline and the whole
+computation including transfers $10.4\times$ faster. Privatized accumulation
+alone speeds up the update step by $48\times$. Across $K \in \{4,\dots,256\}$
+and $D \in \{2, 16, 64\}$ at $10^6$ points, the kernel speedup ranges from
+$1.4\times$ to $33.9\times$: it is largest for small $K$, where atomic
+contention dominates the baseline, and smallest for large $K$, where the
+assignment step dominates. Profiling shows that atomic
+contention dominates the baseline, that the optimized update step is close to
+memory-bound, that the optimized assignment step is limited by L1 and
+shared-memory load throughput, and that host-to-device transfers and kernel launch overhead
+limit the end-to-end speedup.
+\end{abstract}
+
+\begin{IEEEkeywords}
+K-means, clustering, CUDA, GPU, atomic operations, shared memory
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+K-means partitions $N$ points in $D$ dimensions into $K$ clusters and is used
+in image color quantization, customer segmentation and as a preprocessing step
+in machine learning. Lloyd's algorithm~\cite{lloyd} alternates between
+assigning each point to its nearest centroid and moving each centroid to the
+mean of its assigned points. Each iteration costs $O(NKD)$ operations, so
+large datasets with many clusters take a long time on a CPU.
+
+The two steps stress a GPU in different ways. The assignment step is
+independent for every point and maps directly onto one thread per point. The
+update step is a reduction in which all $N$ points contribute to only $K$
+centroids, so a straightforward implementation creates heavy write conflicts.
+K-means is therefore a useful case study of both easy data parallelism and the
+synchronization cost of reductions.
+
+This report makes the following contributions:
+\begin{itemize}
+\item A baseline CUDA implementation and an optimized one, with each
+optimization motivated by a specific bottleneck of the baseline.
+\item A verification method that separates single-iteration correctness from
+the rounding-induced divergence that iterative algorithms show between float
+and double precision.
+\item Measurements over four input sizes and twelve combinations of $K$ and
+$D$, with a per-phase time breakdown and
+Nsight Systems kernel traces that explain where the time goes and what limits
+the remaining speedup.
+\end{itemize}
+
+Section~\ref{sec:background} reviews the algorithm and related work,
+Section~\ref{sec:design} describes the CUDA design,
+Section~\ref{sec:method} the experimental method, and
+Section~\ref{sec:results} the results.
+
+% ---------------------------------------------------------------------------
+\section{Background and Related Work}
+\label{sec:background}
+
+\subsection{Lloyd's Algorithm}
+
+Given points $x_1,\dots,x_N \in \mathbb{R}^D$ and initial centroids
+$c_1,\dots,c_K$, each iteration performs
+\begin{align}
+\ell_i &= \arg\min_{k} \lVert x_i - c_k \rVert^2, \quad i = 1,\dots,N,
+\label{eq:assign}\\
+c_k &= \frac{1}{|S_k|}\sum_{i \in S_k} x_i, \quad S_k = \{\, i : \ell_i = k \,\}.
+\label{eq:update}
+\end{align}
+The assignment step~\eqref{eq:assign} computes $NK$ squared distances of $D$
+terms each. The update step~\eqref{eq:update} reads every point once and
+accumulates it into one of $K$ sums. Each iteration does not increase the
+objective (inertia) $\sum_i \lVert x_i - c_{\ell_i} \rVert^2$, and the result
+depends on the initial centroids.
+
+\subsection{GPU K-Means}
+
+Zechner and Granitzer~\cite{zechner} computed distances on the GPU and updated
+centroids on the CPU, reporting up to $14\times$ over a SIMD-optimized CPU
+implementation. The Rodinia benchmark suite~\cite{rodinia} includes a CUDA
+K-means in which the assignment runs on the GPU. Keeping both steps on the GPU
+removes the per-iteration transfer of labels to the host, but requires an
+efficient parallel reduction for the update step, which is the main subject of
+our optimization work.
+
+% ---------------------------------------------------------------------------
+\section{CUDA Design}
+\label{sec:design}
+
+All implementations run exactly the same algorithm: a fixed number of
+iterations of~\eqref{eq:assign} and~\eqref{eq:update}, starting from the same
+initial centroids. Distance ties go to the lowest centroid index, and a
+cluster with no points keeps its previous centroid. We use a fixed iteration
+count rather than a convergence test so that every version performs identical
+work and can be timed fairly. Points and centroids stay on the GPU for all
+iterations; data crosses the PCIe bus only once in each direction.
+
+\subsection{CPU Reference}
+
+The reference is a single-threaded C++ implementation compiled with
+\texttt{-O3}. It computes distances and sums in double precision and is kept
+deliberately simple, because its purpose is to be a trusted reference for
+correctness checks rather than a competitive CPU implementation.
+
+\subsection{Baseline CUDA Implementation}
+
+The baseline is a direct port with one thread per point and 256 threads per
+block. Points are stored row-major (array of structures, AoS), so coordinate
+$d$ of point $i$ is at index $iD + d$.
+\begin{itemize}
+\item \textbf{Assignment kernel:} each thread loops over all $K$ centroids,
+reading them from global memory, and writes the index of the nearest one.
+\item \textbf{Update kernel:} after the sums and counts are cleared with
+\texttt{cudaMemsetAsync}, each thread adds its point to the sum of its cluster
+with $D$ global \texttt{atomicAdd} operations and increments the count with
+one more.
+\item \textbf{Finalize kernel:} one thread per centroid coordinate divides the
+sum by the count.
+\end{itemize}
+
+This design has three inefficiencies. First, threads of a warp read addresses
+$D$ floats apart, so global loads are not coalesced. Second, every thread
+re-reads the whole $K \times D$ centroid table from global memory. Third, the
+update step performs $N(D+1)$ global atomics per iteration on only $K(D+1)$
+distinct addresses; with $K=16$ and $D=16$ that is 272 addresses, so atomics
+to the same address queue up in the L2 cache.
+
+\subsection{Optimizations}
+
+The optimized version keeps the same work mapping and changes how data is
+laid out and accumulated.
+
+\textbf{1) SoA layout.} Before the first iteration, a transpose kernel
+converts the points to dimension-major order (structure of arrays, SoA), so
+coordinate $d$ of point $i$ is at index $dN + i$. Consecutive threads now read
+consecutive addresses, and a warp's load of one coordinate is served by
+128-byte transactions instead of up to 32 separate ones. The transpose runs
+once per run and is included in the end-to-end time.
+
+\textbf{2) Centroids in shared memory.} In the assignment kernel, each block
+first loads the $K \times D$ centroid table into shared memory and then
+computes distances from it. All threads of a warp read the same centroid value
+at the same time, which shared memory serves as a broadcast without bank
+conflicts~\cite{cudaguide}.
+
+\textbf{3) Privatized accumulation.} In the update kernel, each block keeps its
+own sums and counts in shared memory. Threads add their points with
+shared-memory atomics, and after a barrier the block adds its partial results
+to global memory with one atomic per entry. Global atomics per iteration drop
+from $N(D+1)$ to $B \cdot K(D+1)$, where $B$ is the number of blocks. To keep
+$B$ small, the update kernel uses a grid-stride loop and launches only as many
+blocks as can be resident at once, computed with
+\texttt{cudaOccupancy\allowbreak MaxActive\allowbreak BlocksPer\allowbreak Multiprocessor}. The shared sum table
+uses an odd row stride ($D+1$ when $D$ is even), so threads adding to
+different clusters fall into different banks.
+
+\textbf{Limits.} The optimized kernels need about $4K(D+1)$ bytes of shared
+memory per block. When this exceeds the default 48\,KB, the kernels request
+the larger opt-in limit through \texttt{cudaFuncSetAttribute}; beyond the
+device limit (about 99\,KB on our GPU) the optimized version is not run.
+
+% ---------------------------------------------------------------------------
+\section{Experimental Method}
+\label{sec:method}
+
+\subsection{Environment}
+
+\begin{table}[t]
+\caption{Test environment}
+\label{tab:env}
+\centering
+\begin{tabular}{|l|l|}
+\hline
+CPU & AMD Ryzen 9 5950X \\
+GPU & NVIDIA GeForce RTX 3080, 10\,GB GDDR6X \\
+    & compute capability 8.6, 68 SMs \\
+    & 760\,GB/s, 29.8\,TFLOP/s FP32~\cite{ga102} \\
+Host memory & 32\,GB \\
+OS & Windows 11 (WDDM driver model) \\
+CUDA & driver and runtime 13.2 \\
+Host compiler & MSVC 19.37.32825 (x64) \\
+Flags & \texttt{-O3 -lineinfo -std=c++17 -arch=native} \\
+Profilers & Nsight Systems 2026.1.3, \\
+          & Nsight Compute 2026.1.0 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:env} lists the hardware and software. All code, including the
+benchmark and plotting scripts, is in the repository linked above.
+
+\subsection{Inputs}
+
+The program generates $K$ Gaussian clusters with centers drawn uniformly from
+$[-10, 10]^D$ and a standard deviation of 1. We use a self-contained SplitMix64
+generator~\cite{splitmix} so that a given seed reproduces the same data on any
+operating system and compiler. The initial centroids are $K$ distinct input
+points chosen with the same generator (Forgy initialization~\cite{forgy}), and
+all implementations start from the same centroids. All experiments use seed 42
+and 20 iterations. The size sweep uses $D=16$, $K=16$ and
+$N \in \{10^4, 10^5, 10^6, 4\times10^6\}$; the parameter sweep uses $N=10^6$
+with every combination of $K \in \{4, 16, 64, 256\}$ and
+$D \in \{2, 16, 64\}$.
+
+\subsection{Correctness Checks}
+\label{sec:verify}
+
+Comparing the final GPU result directly with the CPU result is not a reliable
+test. A point whose two nearest centroids are almost equally far, with a
+relative distance gap of about $10^{-7}$, can be assigned differently in single
+and double precision. That one difference moves two centroids slightly, later
+iterations follow a slightly different path, and the final centroids can
+differ by about $10^{-3}$ even though both implementations are correct. In our
+data such points appear from about $N = 7\times10^4$. We therefore check each
+GPU implementation as follows.
+
+\textbf{Step check.} Run one iteration from the shared initial centroids and
+check all $N$ points:
+\begin{itemize}
+\item Every label must be the nearest centroid or a near-tie. For a label $l$
+that differs from the nearest centroid $b$, we compute the gap
+$\left(\lVert x - c_l\rVert^2 - \lVert x - c_b\rVert^2\right)/S$, where
+$S = \sum_d \left(|x_d| + \max(|c_{l,d}|, |c_{b,d}|)\right)^2$ is the
+magnitude scale of the float computation. The label is accepted if the gap is
+at most $10^{-5}$. Float rounding is on the order of $10^{-7}S$, so a larger
+gap indicates a real error. No wrong labels are allowed.
+\item Every centroid must equal the double-precision mean of the points the GPU
+assigned to it, within a relative error of $10^{-4}$.
+\end{itemize}
+
+\textbf{Full run.} After all iterations, and for every timed run:
+\begin{itemize}
+\item The centroids must equal the mean of the GPU's own final labels, within
+$10^{-4}$.
+\item The final inertia must match the CPU reference within a relative
+difference of $10^{-3}$.
+\end{itemize}
+The centroid error and label mismatch against the CPU run are recorded for
+information only. We tested the checks by injecting two faults into a
+simulated GPU implementation: wrong labels for 0.1\% of points and division by
+the count plus one. Both were detected, while a simulated near-tie flip
+passed.
+
+\subsection{Timing}
+
+GPU phases are timed with CUDA events recorded on the default stream at each
+phase boundary and read only after the run, so timing adds no synchronization
+between kernels. Device memory allocation is not timed. We report kernel time
+(assignment and update steps of all iterations) and end-to-end time (from the
+start of the host-to-device copy to the end of the device-to-host copy,
+including the transpose). Each configuration runs once untimed as a warm-up and
+then five timed runs; we report the mean and sample standard deviation. The CPU
+reference is timed once with \texttt{std::chrono::steady\_clock}. Kernel
+durations reported from Nsight Systems are hardware timestamps and were used to
+validate the event timings.
+
+% ---------------------------------------------------------------------------
+\input{results_analysis}
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+
+We accelerated Lloyd's K-means on an RTX~3080 and verified every result
+against a double-precision CPU reference. The baseline spends about 86\% of
+its kernel time in the update step because all points atomically update the
+same 272 global addresses. Privatizing the accumulation in shared memory
+removes this bottleneck and speeds up the update step by $48\times$, while the
+SoA layout and shared-memory centroids speed up the assignment step by
+$4.1\times$. Together they give a $19.6\times$ kernel speedup and a
+$10.4\times$ end-to-end speedup at $4\times10^6$ points. The parameter sweep
+confirms that privatization matters most when $K$ is small (up to $33.9\times$
+kernel speedup at $K=4$, $D=16$); for large $K$ the assignment step dominates
+and the speedup falls to $1.4$--$2.2\times$ for $D \le 16$. In the tested range
+the GPU outperformed the CPU reference at every size, including the smallest
+($N=10^4$), so the crossover point lies below the sizes we measured.
+
+The remaining limits are clear from the profiles: the assignment step now
+dominates and is limited by L1 and shared-memory load throughput (97\% L1/TEX
+utilization in Nsight Compute), transfers take 41\%
+of the end-to-end time, and kernel launch overhead dominates small inputs.
+Caching each point in registers with wider shared-memory loads, using pinned
+host memory, and reducing the
+number of launches per iteration (kernel fusion or CUDA Graphs) are the next
+steps.
+
+% ---------------------------------------------------------------------------
+\begin{thebibliography}{00}
+\bibitem{lloyd} S. P. Lloyd, ``Least squares quantization in PCM,''
+\textit{IEEE Trans. Inf. Theory}, vol. 28, no. 2, pp. 129--137, Mar. 1982.
+\bibitem{forgy} E. W. Forgy, ``Cluster analysis of multivariate data:
+efficiency versus interpretability of classifications,''
+\textit{Biometrics}, vol. 21, pp. 768--769, 1965.
+\bibitem{zechner} M. Zechner and M. Granitzer, ``Accelerating K-means on the
+graphics processor via CUDA,'' in \textit{Proc. 1st Int. Conf. Intensive
+Applications and Services (INTENSIVE)}, Valencia, Spain, 2009, pp. 7--15.
+\bibitem{rodinia} S. Che \textit{et al.}, ``Rodinia: A benchmark suite for
+heterogeneous computing,'' in \textit{Proc. IEEE Int. Symp. Workload
+Characterization (IISWC)}, 2009, pp. 44--54.
+\bibitem{ga102} NVIDIA Corporation, ``NVIDIA Ampere GA102 GPU architecture,''
+white paper, 2020.
+\bibitem{cudaguide} NVIDIA Corporation, ``CUDA C++ Programming Guide.''
+[Online]. Available: \url{https://docs.nvidia.com/cuda/cuda-c-programming-guide/}
+\bibitem{splitmix} S. Vigna, ``SplitMix64,'' public-domain reference
+implementation. [Online]. Available: \url{https://prng.di.unimi.it/splitmix64.c}
+\end{thebibliography}
+
+\end{document}

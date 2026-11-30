@@ -1,0 +1,631 @@
+Start (ns),Duration (ns),CorrId,GrdX,GrdY,GrdZ,BlkX,BlkY,BlkZ,Reg/Trd,StcSMem (MB),DymSMem (MB),Bytes (MB),Throughput (MB/s),SrcMemKd,DstMemKd,Device,Ctx,GreenCtx,Strm,Name
+1060974954,731527,179,,,,,,,,,,6.400,8748.800,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1061738865,608,180,,,,,,,,,,0.001,1684.210,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1061891027,73408,184,6250,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"transpose_aos_to_soa(const float *, float *, int, int)"
+1062042356,37344,189,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062082837,608,192,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062084725,864,193,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062087221,23392,195,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062181013,1728,199,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062187285,33057,203,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062223350,576,206,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062225206,864,207,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062227702,23968,209,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062253302,1728,212,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062258454,32384,216,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062293878,576,219,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062295734,1280,220,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062299254,23361,222,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062324247,1696,225,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062329175,32736,229,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062364983,576,232,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062366871,864,233,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062369367,23264,235,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062394743,1696,238,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062399735,32513,242,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062435256,608,245,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062437112,864,246,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062439608,23680,248,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062464984,1728,251,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062470936,32640,255,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062506552,576,258,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062508408,864,259,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062510904,24481,261,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062536953,1696,264,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062542009,32640,268,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062577753,576,271,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062579609,1280,272,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062582937,22976,274,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062607641,1696,277,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062613561,32321,281,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062648922,576,284,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062650874,864,285,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062653338,23328,287,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062678746,1760,290,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062683802,32256,294,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062719130,576,297,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062721178,864,298,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062723642,24033,300,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062749275,1696,303,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062755643,32928,307,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062791643,576,310,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062793499,896,311,,,,,,,,,,0.000,71.429,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062795995,23392,313,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062821019,1696,316,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062825979,32001,320,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062861084,608,323,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062862972,1280,324,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062866332,24608,326,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062892636,1696,329,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062897724,32832,333,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1062933628,608,336,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062935516,864,337,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1062937980,23265,339,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1062963357,1696,342,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1062968349,32352,346,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1063003869,1024,349,,,,,,,,,,0.001,999.999,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063006173,416,350,,,,,,,,,,0.000,153.846,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063008989,23936,352,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1063034621,1696,355,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1063040701,32513,359,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1063076286,576,362,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063078142,864,363,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063080638,23136,365,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1063105438,1696,368,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1063110462,33088,372,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1063146622,576,375,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063148478,1280,376,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063151838,23648,378,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1063177182,1697,381,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1063182847,32416,385,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1063218271,576,388,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063220127,1216,389,,,,,,,,,,0.000,52.632,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063222975,24576,391,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1063250207,1728,394,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1063255743,32353,398,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1063291200,576,401,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063293056,864,402,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063295552,23680,404,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1063320928,1696,407,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1063327360,32224,411,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1063362656,576,414,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063364512,864,415,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063367008,23392,417,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1063391872,1728,420,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1063397505,32640,424,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1063433409,608,427,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063435297,1248,428,,,,,,,,,,0.000,51.282,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063438657,23520,430,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1063463841,1696,433,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1063468961,32320,437,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1063504321,608,440,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063506177,864,441,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1063508706,23328,443,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1063534146,1728,446,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1063565026,1792,449,,,,,,,,,,0.001,571.428,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1063597602,31297,450,,,,,,,,,,0.400,12780.400,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1064926894,636518,601,,,,,,,,,,6.400,10054.400,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1065577652,1088,602,,,,,,,,,,0.001,941.176,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1065603861,72960,605,6250,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"transpose_aos_to_soa(const float *, float *, int, int)"
+1065680277,37313,609,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1065720662,608,612,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1065722550,864,613,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1065725046,24000,615,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1065751158,1728,618,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1065756214,32352,622,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1065791542,608,625,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1065793430,864,626,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1065795894,23137,628,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1065820663,1728,631,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1065826615,32704,635,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1065862295,576,638,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1065864311,864,639,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1065866775,23744,641,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1065892183,1696,644,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1065897239,32609,648,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1065932792,608,651,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1065934680,1280,652,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1065938040,23648,654,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1065963384,1696,657,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1065968504,32160,661,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066003704,576,664,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066005560,864,665,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066008056,23393,667,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066033561,1728,670,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066038617,32032,674,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066073753,608,677,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066075641,864,678,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066078137,23392,680,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066103161,1728,683,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066109273,32769,687,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066145146,576,690,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066147002,896,691,,,,,,,,,,0.000,71.429,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066149530,24992,693,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066176186,1696,696,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066181146,32928,700,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066217018,576,703,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066218874,1280,704,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066222234,23520,706,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066247451,1696,709,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066252571,32672,713,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066288315,576,716,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066290203,864,717,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066292699,22624,719,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066317723,1696,722,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066322747,32288,726,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066358108,576,729,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066359964,896,730,,,,,,,,,,0.000,71.429,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066362492,23584,732,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066387772,1696,735,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066393916,32512,739,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066432732,576,742,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066434588,864,743,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066437084,23904,745,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066462716,1728,748,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066467773,32416,752,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066503229,576,755,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066505085,1280,756,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066508445,23552,758,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066533629,1696,761,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066538845,32512,765,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066574365,576,768,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066576222,864,769,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066578718,23648,771,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066604574,1696,774,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066610686,32128,778,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066645918,576,781,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066647774,896,782,,,,,,,,,,0.000,71.429,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066650270,22848,784,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066674750,1696,787,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066680734,32129,791,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066715903,576,794,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066717759,864,795,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066720223,23744,797,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066745599,1728,800,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066750815,32288,804,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066786111,608,807,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066787967,1280,808,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066791327,23585,810,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066816544,1728,813,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066821632,32096,817,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066856800,576,820,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066858656,864,821,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066861152,23360,823,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066886656,1696,826,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066891776,32577,830,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066927329,576,833,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066929217,864,834,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1066931681,23488,836,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1066956737,1728,839,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1066962721,32000,843,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1066998913,1024,846,,,,,,,,,,0.001,999.999,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1067001217,864,847,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1067003713,25377,849,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1067031074,1696,852,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1067036130,32192,856,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1067071330,608,859,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1067073218,1248,860,,,,,,,,,,0.000,51.282,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1067076802,23584,862,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1067102018,1728,865,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1067136611,1792,868,,,,,,,,,,0.001,571.428,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1067171715,31840,869,,,,,,,,,,0.400,12562.800,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1069510040,508037,1020,,,,,,,,,,6.400,12595.200,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1070032221,1056,1021,,,,,,,,,,0.001,969.696,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1070057181,72513,1024,6250,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"transpose_aos_to_soa(const float *, float *, int, int)"
+1070133118,37440,1028,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070173534,576,1031,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070175422,1280,1032,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070178750,23777,1034,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070204159,1696,1037,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070209311,32384,1041,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070244703,608,1044,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070246591,864,1045,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070249119,23808,1047,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070275167,1696,1050,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070280287,32449,1054,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070315808,576,1057,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070317696,864,1058,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070320160,24256,1060,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070346112,1696,1063,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070352224,32448,1067,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070387744,576,1070,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070389632,864,1071,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070392128,23297,1073,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070417089,1696,1076,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070422081,32800,1080,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070457889,576,1083,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070459745,1280,1084,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070463105,23488,1086,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070488225,1728,1089,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070493409,32481,1093,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070528866,576,1096,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070530722,1216,1097,,,,,,,,,,0.000,52.632,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070533570,23520,1099,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070559266,1760,1102,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070564546,32864,1106,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070600514,576,1109,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070602370,896,1110,,,,,,,,,,0.000,71.429,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070604898,24000,1112,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070630883,1728,1115,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070637123,32992,1119,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070673219,576,1122,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070675107,832,1123,,,,,,,,,,0.000,76.923,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070677603,23680,1125,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070702883,1696,1128,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070707907,32545,1132,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070743524,576,1135,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070745380,1280,1136,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070748740,24352,1138,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070774916,1696,1141,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070780004,32128,1145,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070815460,576,1148,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070817316,864,1149,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070819876,23648,1151,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070845924,1696,1154,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070850949,32160,1158,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070886117,576,1161,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070888005,864,1162,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070890469,24640,1164,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070916741,1696,1167,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070922661,32448,1171,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1070958149,576,1174,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070960006,864,1175,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1070962534,23488,1177,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1070987622,1696,1180,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1070992710,32192,1184,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1071028006,576,1187,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071029862,1280,1188,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071033190,24640,1190,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1071059494,1728,1193,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1071064614,32417,1197,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1071100135,576,1200,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071101991,864,1201,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071104487,24064,1203,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1071130695,1696,1206,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1071135687,32288,1210,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1071171143,576,1213,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071172999,864,1214,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071175463,24193,1216,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1071201320,1696,1219,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1071207528,32064,1223,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1071242600,576,1226,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071244488,864,1227,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071246952,24192,1229,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1071273000,1728,1232,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1071278152,32097,1236,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1071313417,576,1239,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071315273,1280,1240,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071318601,24320,1242,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1071344585,1728,1245,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1071349769,32448,1249,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1071385257,576,1252,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071387113,864,1253,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071389641,24065,1255,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1071416074,1696,1258,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1071421194,32288,1262,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1071456586,608,1265,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071458474,832,1266,,,,,,,,,,0.000,76.923,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071460938,22912,1268,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1071485482,1728,1271,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1071491434,32353,1275,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1071526891,576,1278,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071528779,864,1279,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1071531243,24736,1281,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1071557515,1728,1284,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1071588491,1760,1287,,,,,,,,,,0.001,581.817,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1071616971,31809,1288,,,,,,,,,,0.400,12574.800,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1073951489,507684,1439,,,,,,,,,,6.400,12601.600,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1074473158,1056,1440,,,,,,,,,,0.001,969.696,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1074498790,72416,1443,6250,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"transpose_aos_to_soa(const float *, float *, int, int)"
+1074575654,37825,1447,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1074616519,576,1450,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074618375,864,1451,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074620871,23616,1453,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1074646023,1728,1456,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1074651015,32896,1460,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1074687048,576,1463,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074688904,1280,1464,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074692264,23648,1466,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1074717608,1696,1469,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1074722728,32800,1473,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1074758536,576,1476,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074760424,864,1477,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074762920,23136,1479,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1074788104,1696,1482,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1074793128,32417,1486,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1074828649,576,1489,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074830505,864,1490,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074833001,23360,1492,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1074857961,1728,1495,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1074864169,32416,1499,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1074899625,576,1502,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074901481,896,1503,,,,,,,,,,0.000,71.429,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074903977,23745,1505,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1074929322,1728,1508,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1074934506,32608,1512,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1074970154,608,1515,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074972042,1280,1516,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1074975402,23072,1518,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075000170,1696,1521,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075005290,32097,1525,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075040363,576,1528,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075042219,1184,1529,,,,,,,,,,0.000,54.054,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075045035,24096,1531,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075071307,1728,1534,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075076331,32576,1538,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075112011,576,1541,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075113995,864,1542,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075116459,24161,1544,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075142348,1696,1547,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075148460,32096,1551,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075183564,608,1554,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075185452,832,1555,,,,,,,,,,0.000,76.923,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075187916,23616,1557,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075213516,1728,1560,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075218636,32577,1564,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075254189,576,1567,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075256045,1280,1568,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075259405,24256,1570,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075285325,1760,1573,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075290445,32576,1577,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075328141,576,1580,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075330029,832,1581,,,,,,,,,,0.000,76.923,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075332493,23969,1583,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075358606,1728,1586,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075363726,32288,1590,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075399022,576,1593,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075400878,864,1594,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075403374,23488,1596,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075428462,1696,1599,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075434414,32257,1603,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075469839,576,1606,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075471695,864,1607,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075474191,23584,1609,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075499343,1696,1612,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075504367,32448,1616,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075539887,576,1619,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075541743,1280,1620,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075545103,23937,1622,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075570736,1696,1625,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075575824,32032,1629,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075610928,576,1632,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075612784,864,1633,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075615280,23168,1635,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075640560,1728,1638,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075645680,32161,1642,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075680913,608,1645,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075682801,832,1646,,,,,,,,,,0.000,76.923,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075685265,24064,1648,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075711185,1696,1651,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075717297,32512,1655,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075752785,608,1658,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075754673,864,1659,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075757137,23328,1661,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075782098,1760,1664,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075787218,32544,1668,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075822802,576,1671,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075824690,1248,1672,,,,,,,,,,0.000,51.282,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075828018,23904,1674,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075853586,1728,1677,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075858738,32481,1681,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075894227,608,1684,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075896115,864,1685,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075898611,23360,1687,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075924051,1696,1690,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1075929267,32192,1694,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1075964595,576,1697,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075966451,864,1698,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1075968947,23104,1700,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1075993715,1696,1703,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1076022452,1760,1706,,,,,,,,,,0.001,581.817,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1076053524,31872,1707,,,,,,,,,,0.400,12550.000,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1078336489,507620,1858,,,,,,,,,,6.400,12601.600,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1078857710,1408,1859,,,,,,,,,,0.001,727.272,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1078882830,72256,1862,6250,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"transpose_aos_to_soa(const float *, float *, int, int)"
+1078958510,37761,1866,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1078999375,576,1869,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079001263,864,1870,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079003759,24480,1872,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079029935,1696,1875,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079035983,32736,1879,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079071792,608,1882,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079073648,896,1883,,,,,,,,,,0.000,71.429,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079076144,24128,1885,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079102128,1728,1888,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079107248,32480,1892,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079142864,576,1895,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079144720,1280,1896,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079148112,23648,1898,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079173424,1728,1901,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079178384,32289,1905,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079213809,576,1908,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079215665,832,1909,,,,,,,,,,0.000,76.923,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079218129,23328,1911,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079243569,1696,1914,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079248497,32640,1918,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079284177,576,1921,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079286033,864,1922,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079288529,23745,1924,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079314098,1728,1927,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079320242,32704,1931,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079356050,576,1934,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079357938,896,1935,,,,,,,,,,0.000,71.429,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079360434,23232,1937,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079385202,1696,1940,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079391250,32481,1944,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079426835,576,1947,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079428691,1280,1948,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079432019,23296,1950,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079456947,1696,1953,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079461875,32064,1957,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079496947,576,1960,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079498835,832,1961,,,,,,,,,,0.000,76.923,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079501267,23681,1963,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079527092,1696,1966,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079532084,32064,1970,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079567188,544,1973,,,,,,,,,,0.001,1882.353,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079569044,864,1974,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079571540,23616,1976,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079596884,1728,1979,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079602804,32801,1983,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079638581,576,1986,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079640437,864,1987,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079642933,23648,1989,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079668149,1696,1992,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079673493,32640,1996,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079712277,576,1999,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079714133,1280,2000,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079717493,22817,2002,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079742038,1696,2005,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079747094,32704,2009,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079782902,576,2012,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079784758,864,2013,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079787286,24064,2015,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079813494,1696,2018,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079818486,32289,2022,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079853975,608,2025,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079855863,864,2026,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079858327,24160,2028,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079884151,1696,2031,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079890199,32480,2035,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079925687,576,2038,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079927543,864,2039,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079930039,23809,2041,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1079955544,1696,2044,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1079960664,32192,2048,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1079995960,576,2051,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1079997848,1248,2052,,,,,,,,,,0.000,51.282,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080001176,23968,2054,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1080026712,1696,2057,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1080031672,32801,2061,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1080067609,576,2064,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080069465,864,2065,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080071961,23648,2067,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1080097945,1728,2070,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1080102969,32128,2074,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1080138073,576,2077,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080139929,864,2078,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080142425,22945,2080,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1080167034,1696,2083,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1080173178,32736,2087,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1080209050,576,2090,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080210906,896,2091,,,,,,,,,,0.000,71.429,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080213434,24480,2093,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1080239578,1728,2096,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1080244634,32161,2100,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1080279835,608,2103,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080281723,1248,2104,,,,,,,,,,0.000,51.282,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080285083,23840,2106,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1080310491,1696,2109,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1080315643,32320,2113,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1080351003,576,2116,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080352859,864,2117,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1080355355,24000,2119,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1080381435,1728,2122,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1080416764,1760,2125,,,,,,,,,,0.001,581.817,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1080445372,31936,2126,,,,,,,,,,0.400,12524.800,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1082755121,554149,2277,,,,,,,,,,6.400,11545.600,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1083340758,608,2278,,,,,,,,,,0.001,1684.210,Pageable,Device,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Host-to-Device]
+1083393239,71393,2281,6250,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"transpose_aos_to_soa(const float *, float *, int, int)"
+1083468952,38048,2285,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1083509976,576,2288,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083511832,864,2289,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083514328,24224,2291,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1083540568,1696,2294,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1083545592,32737,2298,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1083581881,1056,2301,,,,,,,,,,0.001,969.696,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083584217,864,2302,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083586713,24640,2304,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1083612921,1696,2307,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1083618905,32320,2311,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1083654297,576,2314,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083656153,384,2315,,,,,,,,,,0.000,166.667,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083690842,23680,2317,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1083716154,1696,2320,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1083721178,32192,2324,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1083756442,608,2327,,,,,,,,,,0.001,1684.210,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083758298,416,2328,,,,,,,,,,0.000,153.846,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083793147,23040,2330,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1083817851,1696,2333,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1083822811,32512,2337,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1083858363,576,2340,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083860219,416,2341,,,,,,,,,,0.000,153.846,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083893820,23520,2343,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1083919868,1728,2346,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1083924892,32864,2350,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1083961212,576,2353,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083982268,384,2354,,,,,,,,,,0.000,166.667,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1083997724,23745,2356,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084023069,1760,2359,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084029117,32032,2363,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084064733,1024,2366,,,,,,,,,,0.001,999.999,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084067069,864,2367,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084069533,23488,2369,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084094685,1696,2372,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084099965,32737,2376,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084136478,576,2379,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084138334,1248,2380,,,,,,,,,,0.000,51.282,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084141662,24032,2382,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084167358,1696,2385,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084172286,32320,2389,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084208030,576,2392,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084209918,864,2393,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084212414,23425,2395,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084238015,1696,2398,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084243103,32224,2402,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084278559,576,2405,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084280415,864,2406,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084282911,23456,2408,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084307967,1696,2411,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084313951,32897,2415,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084349920,576,2418,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084351776,864,2419,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084354272,24192,2421,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084380736,1728,2424,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084386720,32128,2428,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084421952,576,2431,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084423808,1280,2432,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084427296,22977,2434,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084451937,1728,2437,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084456897,32288,2441,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084492193,576,2444,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084494081,864,2445,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084496545,23488,2447,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084522113,1728,2450,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084527137,32897,2454,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084563010,576,2457,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084564866,864,2458,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084567522,24032,2460,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084593218,1728,2463,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084599394,32160,2467,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084634658,576,2470,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084636546,864,2471,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084639010,24129,2473,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084664707,1728,2476,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084669891,32864,2480,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084705795,576,2483,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084707715,1280,2484,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084711075,24480,2486,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084737251,1696,2489,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084742307,32545,2493,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084778084,576,2496,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084779940,864,2497,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084782436,24192,2499,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084808804,1696,2502,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084813828,32384,2506,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084849252,576,2509,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084851108,864,2510,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084853604,23104,2512,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084878277,1696,2515,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084884389,32256,2519,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084919813,576,2522,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084921669,864,2523,,,,,,,,,,0.000,74.074,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084924133,23968,2525,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1084949701,1728,2528,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1084954661,32672,2532,391,1,1,256,1,1,40,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"assign_opt(const float *, const float *, int *, int, int, int)"
+1084990374,576,2535,,,,,,,,,,0.001,1777.778,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084992230,1280,2536,,,,,,,,,,0.000,50.000,Device,,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memset]
+1084995590,23904,2538,391,1,1,256,1,1,20,0.000,0.001,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"update_opt(const float *, const int *, float *, int *, int, int, int, int)"
+1085021062,1696,2541,1,1,1,256,1,1,17,0.000,0.000,,,,,NVIDIA GeForce RTX 3080 (0),1,,7,"finalize_opt(const float *, const int *, float *, int, int)"
+1085051014,2112,2544,,,,,,,,,,0.001,484.848,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]
+1085080742,31777,2545,,,,,,,,,,0.400,12587.600,Device,Pageable,NVIDIA GeForce RTX 3080 (0),1,,7,[CUDA memcpy Device-to-Host]

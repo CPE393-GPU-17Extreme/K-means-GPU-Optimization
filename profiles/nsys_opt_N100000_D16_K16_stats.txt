@@ -1,0 +1,167 @@
+Collecting data...
+Generating 'C:\Users\Brscom\AppData\Local\Temp\nsys-report-2765.qdstrm'
+
+[1/8] [0%                          ] nsys_opt_N100000_D16_K16.nsys-rep
+[1/8] [0%                          ] nsys_opt_N100000_D16_K16.nsys-rep
+[1/8] [==========47%               ] nsys_opt_N100000_D16_K16.nsys-rep
+[1/8] [===========50%              ] nsys_opt_N100000_D16_K16.nsys-rep
+[1/8] [========================100%] nsys_opt_N100000_D16_K16.nsys-rep
+[1/8] [========================100%] nsys_opt_N100000_D16_K16.nsys-rep
+
+[2/8] [0%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [1%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [2%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [3%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [4%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [5%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [6%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [7%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [8%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [9%                          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [10%                         ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [11%                         ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [12%                         ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [13%                         ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [14%                         ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=15%                        ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=16%                        ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=17%                        ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==18%                       ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==19%                       ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==20%                       ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==21%                       ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===22%                      ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===23%                      ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===24%                      ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [====25%                     ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [====26%                     ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [====27%                     ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [====28%                     ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=====29%                    ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=====30%                    ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=====31%                    ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=====32%                    ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [======33%                   ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [======34%                   ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [======35%                   ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=======36%                  ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=======37%                  ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=======38%                  ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=======39%                  ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [========40%                 ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [========41%                 ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [========42%                 ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=========43%                ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=========44%                ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=========45%                ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=========46%                ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==========47%               ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==========48%               ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==========49%               ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===========50%              ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===========51%              ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===========52%              ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===========53%              ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [============54%             ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [============55%             ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [============56%             ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [============57%             ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=============58%            ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=============59%            ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=============60%            ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==============61%           ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==============62%           ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==============63%           ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==============64%           ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===============65%          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===============66%          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===============67%          ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [================68%         ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [================69%         ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [================70%         ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [================71%         ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=================72%        ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=================73%        ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=================74%        ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==================75%       ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==================76%       ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==================77%       ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [==================78%       ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===================79%      ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===================80%      ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===================81%      ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [===================82%      ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [====================83%     ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [====================84%     ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [====================85%     ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=====================86%    ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=====================87%    ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=====================88%    ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=====================89%    ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [======================90%   ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [======================91%   ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [======================92%   ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=======================93%  ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=======================94%  ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=======================95%  ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [=======================96%  ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [========================97% ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [========================98% ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [========================99% ] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [========================100%] nsys_opt_N100000_D16_K16.sqlite
+[2/8] [========================100%] nsys_opt_N100000_D16_K16.sqlite
+[3/8] Executing 'nvtx_sum' stats report
+[4/8] Executing 'osrt_sum' stats report
+[5/8] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)   Med (ns)  Min (ns)  Max (ns)  StdDev (ns)           Name          
+ --------  ---------------  ---------  ----------  --------  --------  --------  -----------  -----------------------
+     96.8         76110216          6  12685036.0   34660.0      2224  75949485   30993145.8  cudaMalloc             
+      1.7          1348730          4    337182.5  150266.5     75241    972956     429455.7  cudaMemcpy             
+      0.5           422308          6     70384.7   59355.5      2164    184847      77995.4  cudaFree               
+      0.4           275476         16     17217.3    8325.5      5470     99346      23881.7  cudaLaunchKernel       
+      0.2           136926         14      9780.4    6231.0      4238     29826       7949.0  cudaEventRecord        
+      0.2           130275         10     13027.5    7068.5      4519     36569      10724.4  cudaMemsetAsync        
+      0.1           112471          1    112471.0  112471.0    112471    112471          0.0  cuLibraryUnload        
+      0.0            19405         14      1386.1     651.0       471      8266       2113.8  cudaEventCreate        
+      0.0            12033          1     12033.0   12033.0     12033     12033          0.0  cuModuleGetLoadingMode 
+      0.0             9438          1      9438.0    9438.0      9438      9438          0.0  cuCtxSynchronize       
+      0.0             7767         14       554.8     386.0       311      2234        502.5  cudaEventDestroy       
+      0.0             4448          1      4448.0    4448.0      4448      4448          0.0  cudaEventSynchronize   
+      0.0             4031         16       251.9     140.5       130      1553        350.5  cuKernelGetName        
+      0.0             2045          3       681.7     411.0       381      1253        495.0  cuLibraryGetKernel     
+      0.0              831          1       831.0     831.0       831       831          0.0  cuDeviceGetLuid        
+      0.0              711          1       711.0     711.0       711       711          0.0  cudaGetDeviceProperties
+
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                     Name                                   
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  --------------------------------------------------------------------------
+     44.5           167073          5   33414.6   32576.0     32128     37088       2074.6  assign_opt(const float *, const float *, int *, int, int, int)            
+     32.7           122721          5   24544.2   24512.0     23968     25248        487.0  update_opt(const float *, const int *, float *, int *, int, int, int, int)
+     20.6            77345          1   77345.0   77345.0     77345     77345          0.0  transpose_aos_to_soa(const float *, float *, int, int)                    
+      2.3             8512          5    1702.4    1696.0      1696      1728         14.3  finalize_opt(const float *, const int *, float *, int, int)               
+
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ----------------------------
+     94.3           673893      2  336946.5  336946.5       576    673317     475699.7  [CUDA memcpy Host-to-Device]
+      4.6            33216      2   16608.0   16608.0      1792     31424      20953.0  [CUDA memcpy Device-to-Host]
+      1.1             7616     10     761.6     720.0       576      1280        231.6  [CUDA memset]               
+
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+      6.401      2     3.201     3.201     0.001     6.400        4.525  [CUDA memcpy Host-to-Device]
+      0.401      2     0.201     0.201     0.001     0.400        0.282  [CUDA memcpy Device-to-Host]
+      0.005     10     0.001     0.001     0.000     0.001        0.001  [CUDA memset]               
+
+Generated:
+	D:\Git\K-means-GPU-Optimization\profiles\nsys_opt_N100000_D16_K16.nsys-rep
+	D:\Git\K-means-GPU-Optimization\profiles\nsys_opt_N100000_D16_K16.sqlite
+WARNING: CPU context switches trace requires administrative privileges, disabling.
+WARNING: CPU sampling requires administrative privileges, disabling.
+SKIPPED: D:\Git\K-means-GPU-Optimization\profiles\nsys_opt_N100000_D16_K16.sqlite does not contain NV Tools Extension (NVTX) data.
+SKIPPED: No data available.
